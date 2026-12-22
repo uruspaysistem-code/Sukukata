@@ -298,7 +298,7 @@ $('who').onclick=()=>masuk();
 // ---------- papan skor ----------
 const papan=()=>{const m=new Map(baris.map(b=>[b.k,b]));for(const p of S.p)if(p.y&&p.k&&(!m.has(p.k)||m.get(p.k).s<skor(p)))m.set(p.k,{k:p.k,n:p.n,s:skor(p)});
  const l=[...m.values()].sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));l.forEach((x,i)=>x.r=i&&l[i-1].s===x.s?l[i-1].r:i+1);const a=me()?.k,hw=['kucing','arnab','harimau'],t=l.slice(0,3),mt=x=>`${x.s} mata`;
- const nota=dbs==='ada'?'Skor dikemas kini secara langsung.':dbs==='tunggu'?'Menyambung ke pangkalan data.':dbs==='baca'?'Akaun ini boleh melihat skor sahaja. Skor baharu disimpan dalam peranti ini.':'Tiada sambungan pangkalan data. Skor baharu disimpan dalam peranti ini.';
+ const nota=dbs==='ada'?'Skor dikemas kini secara langsung.':dbs==='tunggu'?'Menyambung ke pangkalan data.':dbs==='baca'?'Akaun ini boleh melihat skor sahaja. Skor baharu disimpan dalam peranti ini.':'Papan skor ini menunjukkan pemain pada peranti ini sahaja.';
  dlg(`<div id="pskor"><h2 style="text-align:center">Papan skor</h2><div class="pod" style="padding-top:28px">${[1,0,2].map(i=>t[i]?`<div class="t${i+1}"><svg viewBox="-4 -6 128 122" aria-hidden="true">${haiwan(hw[i],'senang')}</svg><b>${t[i].r}</b><span>${esc(t[i].n)}</span><small>${mt(t[i])}</small></div>`:'<div></div>').join('')}</div>${l.slice(3).filter((x,i)=>i<47||x.k===a).map(x=>`<div class="sk ${x.k===a?'aku':''}"><b>${x.r}</b><span>${esc(x.n)}</span>${mt(x)}</div>`).join('')}<p style="font-size:15px;text-align:center">${nota}</p><div class="acts"><button data-x>Tutup</button></div></div>`)};
 const kemasPapan=()=>{if($('pskor')&&!$('dlg').hidden){const y=$('dc').scrollTop;papan();$('dc').scrollTop=y}};
 $('papan').onclick=papan;
@@ -661,7 +661,7 @@ const ralat=t=>{const e=$('lr');if(e){e.hidden=false;e.textContent=t}};
 const lwdiri=()=>({n:me().n.slice(0,20),h:Object.keys(HW)[R()*6|0]});
 const lwsambung=async f=>{if(LW)return;if(!window.SERVER&&!DB)return ralat(dbs==='tunggu'?'Sedang menyambung. Cuba sekali lagi sebentar lagi.':'Lawan dalam talian memerlukan sambungan internet dan akaun yang mempunyai akses.');
  const net=window.SERVER?NetWS():NetDB();LW={net,kod:'',s:null,pus:0};const g=LW;ralat('Menyambung ke bilik.');try{g.kod=await f(net);if(LW!==g)return net.keluar();if(g.s)lwterima(g.s)}
- catch(e){if(LW===g)LW=null;try{net.keluar()}catch{}ralat({tiada:'Bilik tidak dijumpai. Semak kod itu.',penuh:'Bilik sudah penuh.',main:'Perlawanan sedang berjalan. Cuba sebentar lagi.'}[e.message]||'Tidak dapat menyambung. Akaun ini mungkin tiada akses, atau internet terputus.')}};
+ catch(e){if(LW===g)LW=null;try{net.keluar()}catch{}ralat({tiada:'Bilik tidak dijumpai. Semak kod itu.',penuh:'Bilik sudah penuh.',main:'Perlawanan sedang berjalan. Cuba sebentar lagi.'}[e.message]||(window.SERVER?'Tidak dapat menyambung. Semak internet, atau cuba rangkaian lain.':'Tidak dapat menyambung. Akaun ini mungkin tiada akses, atau internet terputus.'))}};
 const nama=p=>esc(String(p.n??'').slice(0,20))||'Pemain';
 const hwn=p=>Object.keys(HW)[Math.max(0,LW.s.p.findIndex(q=>q.id===p.id))%6]; // setiap pemain haiwan berlainan
 const lwterima=s=>{if(!LW)return;if(s.putus){lwtutup();lwbuka();return ralat('Sambungan terputus.')}LW.s=s;if(!LW.kod)return;
