@@ -31,9 +31,10 @@ export class Bilik extends DurableObject {
       await this.ctx.storage.put('b', b);
       await this.ctx.storage.setAlarm(Date.now() + 7200000);
     }
-    const n = (u.searchParams.get('n') || '').replace(/[\u0000-\u001f<>]/g, '').trim().slice(0, 20) || 'Pemain', h = u.searchParams.get('h');
+    // Tiada nama diterima atau disimpan: setiap pemain diberi haiwan yang belum dipakai
+    const guna = ada.map(w => w.deserializeAttachment()?.h), h = HAIWAN.find(x => !guna.includes(x)) || HAIWAN[0];
     this.ctx.acceptWebSocket(pel);
-    pel.serializeAttachment({ id: crypto.randomUUID().slice(0, 8), n, h: HAIWAN.includes(h) ? h : 'kucing', i: 0, d: 0, pus: 0, hos: cipta, t: Date.now() });
+    pel.serializeAttachment({ id: crypto.randomUUID().slice(0, 8), h, i: 0, d: 0, pus: 0, hos: cipta, t: Date.now() });
     this.siar(b);
     return new Response(null, { status: 101, webSocket: klien });
   }

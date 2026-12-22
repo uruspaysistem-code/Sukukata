@@ -1,0 +1,50 @@
+name: Bina aplikasi Android
+on:
+  push:
+    branches: [main]
+    paths: ['android/**', 'public/**', '.github/workflows/android.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: android
+jobs:
+  bina:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 17 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.14.3' }
+      - name: Bina
+        run: |
+          mkdir -p "$RUNNER_TEMP/keluar"
+          set -o pipefail
+          (cd android && gradle --no-daemon bundleRelease assembleDebug) 2>&1 | tee "$RUNNER_TEMP/keluar/bina.txt"
+          cp android/app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/keluar/suku-kata-ria-belum-tandatangan.aab"
+          "$ANDROID_HOME"/build-tools/36.0.0/aapt2 dump badging android/app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/keluar/badging.txt" || true
+      - name: Uji server lawan
+        continue-on-error: true
+        run: node --version && node --experimental-websocket android/uji-bilik.mjs 2>&1 | tee "$RUNNER_TEMP/keluar/bilik.txt"
+      - name: Benarkan emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Uji pada emulator
+        continue-on-error: true
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disable-animations: false
+          script: bash android/uji-emulator.sh "$RUNNER_TEMP/keluar"
+      - name: Simpan hasil pada branch binaan
+        if: always()
+        run: |
+          cd "$RUNNER_TEMP/keluar"
+          git init -q -b binaan && git config user.name 'github-actions' && git config user.email 'github-actions@users.noreply.github.com'
+          git add -A && git commit -qm "Binaan daripada $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" binaan

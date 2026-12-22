@@ -15,7 +15,7 @@ Untuk alamat sendiri, buka Worker `suku-kata-ria` dalam papan pemuka Cloudflare 
 
 - Kod 5 angka, 2 hingga 6 pemain, 8 perkataan setiap pusingan.
 - Bilik dipadam apabila tuan bilik keluar, semua pemain keluar, atau selepas 2 jam.
-- Server hanya memegang nama panggilan dan kemajuan pemain semasa bilik masih hidup.
+- Server tidak menerima nama pemain. Setiap pemain diberi nama haiwan, dan kemajuan dipegang semasa bilik masih hidup sahaja.
 - Kemajuan disemak satu perkataan pada satu masa, tetapi masa tamat dihantar oleh telefon pemain.
 
 ## Untuk aplikasi Android

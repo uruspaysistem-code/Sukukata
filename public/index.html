@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8">
+<link rel="icon" href="ikon.png">
 <title>Suku Kata Ria</title>
 <meta name="claude:search" content="Suku Kata Ria: Permainan silang kata Bahasa Melayu untuk pemulihan khas. Murid meleret huruf dalam bulatan untuk membentuk perkataan dan mengisi petak silang, dalam enam dunia kartun dengan watak haiwan. Ada 152 tahap mengikut Kemahiran 5 hingga 30, dengan pilihan kemahiran bagi setiap murid, syiling, bantuan dan kata bonus serta bantuan gambar. Dua hingga enam pemain boleh berlumba dalam talian dengan kod bilik. Selepas setiap tahap ada permainan cacing, letup belon atau memanah. Bagi kemahiran perkataan panjang, murid menyusun suku kata. Murid menulis nama sebelum bermain, dan skor dipaparkan pada papan skor. A Malay word connect crossword game arranged by syllable pattern.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -73,7 +74,7 @@ svg{display:block}.ic{width:26px;height:26px;fill:none;stroke:currentColor;strok
  <div id="kt"><img src="logo-ktlabs.png" alt="Logo KTLABS" width="64" height="64"><span>Dibangunkan oleh<b>Kreatif Tech Labs</b></span></div>
  <div id="mk"><svg viewBox="-4 -6 128 122" aria-hidden="true" id="mh"></svg><h2><label for="nama">Tulis nama anda</label></h2>
  <input id="nama" maxlength="20" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Nama panggilan"><button id="mula">Mula</button>
- <div id="lama"></div><p id="mnota">Tulis nama panggilan sahaja. Nama dan skor dipaparkan pada papan skor.</p></div></main>
+ <div id="lama"></div><p id="mnota">Tulis nama panggilan sahaja. Nama dan skor dipaparkan pada papan skor.</p></div><a href="privasi.html" style="position:relative;background:#fff;color:#2b2350;border-radius:14px;padding:10px 16px;font-size:15px">Dasar privasi</a></main>
 <main id="home" hidden>
  <div id="hero"><div id="heroSc"></div><h1 aria-label="Suku Kata Ria" id="logo"></h1></div>
  <div id="main"><button id="xplay"></button><p id="kini"></p>
@@ -268,7 +269,7 @@ const sambungDB=async()=>{try{DB=await window.claude?.use?.('db')||null}catch{DB
 let voice=null,ac;const syn=window.speechSynthesis;
 const pick=()=>{const v=syn?.getVoices()||[];voice=v.find(x=>/^ms/i.test(x.lang))||v.find(x=>/^id/i.test(x.lang))||null};
 pick();try{syn?.addEventListener('voiceschanged',pick)}catch{}
-const speak=t=>{if(!S.snd||!syn||!voice)return;try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.75;syn.speak(u)}catch{}};
+const speak=t=>{if(!S.snd)return;if(window.Suara){try{window.Suara.sebut(t)}catch{}return}if(!syn||!voice)return;try{syn.cancel();const u=new SpeechSynthesisUtterance(t);u.voice=voice;u.lang=voice.lang;u.rate=.75;syn.speak(u)}catch{}};
 const tone=(...f)=>{if(!S.snd)return;try{ac??=new AudioContext();ac.resume();f.forEach((q,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.frequency.value=q;o.type='triangle';g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.26)})}catch{}};
 
 const shuf=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=R()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -280,7 +281,7 @@ const urus=del=>{dlg(`<h2>Urus nama</h2><p>Memadam nama turut memadam skor dan r
 $('dc').addEventListener('click',async e=>{const d=e.target.dataset;if(d.d)urus(+d.d);else if(d.dd){const p=S.p.find(p=>p.id===+d.dd);if(DB&&p.js){try{await DB.doc('murid/'+p.k).delete()}catch{return dlg('<h2>Tidak dapat dipadam</h2><p>Sambungan ke pangkalan data gagal. Sila cuba sekali lagi.</p><div class="acts"><button data-x>Tutup</button></div>')}}S.p=S.p.filter(x=>x!==p);simpanLokal();masuk();if(S.p.length)urus();else $('dlg').hidden=true}});
 
 // ---------- muka masuk ----------
-const masuk=()=>{XO=false;$('home').hidden=$('xg').hidden=true;$('masuk').hidden=false;scrollTo(0,0);$('mbg').innerHTML=scene(0,'m');$('mh').innerHTML=haiwan('kucing','senang');$('mnota').textContent='Tulis nama panggilan sahaja. Nama dan skor dipaparkan pada papan skor.';
+const masuk=()=>{XO=false;$('home').hidden=$('xg').hidden=true;$('masuk').hidden=false;scrollTo(0,0);$('mbg').innerHTML=scene(0,'m');$('mh').innerHTML=haiwan('kucing','senang');$('mnota').textContent=window.SERVER?'Tulis nama panggilan sahaja. Nama dan skor disimpan dalam peranti ini sahaja.':'Tulis nama panggilan sahaja. Nama dan skor dipaparkan pada papan skor.';
  const l=[...S.p].sort((a,b)=>(b.t||0)-(a.t||0)).slice(0,6);$('lama').innerHTML=l.map(p=>`<button class="b2" data-m="${p.id}">${esc(p.n)}</button>`).join('')+(l.length?'<button class="b2" data-u="1" style="background:none;box-shadow:none;text-decoration:underline">Urus nama</button>':'')};
 const pilih=async p=>{S.cur=p.id;if(DB&&p.js){try{const v=(await masa(DB.doc('murid/'+p.k).get(),3000)).data();if(v&&v.t>(p.t||0)&&sah(v.y)){p.y=pindah(JSON.parse(JSON.stringify(v.y)));p.t=v.t;p.j=p.js=isi(p)}}catch{}}
  X();save();$('masuk').hidden=true;home()};
@@ -298,7 +299,7 @@ $('who').onclick=()=>masuk();
 // ---------- papan skor ----------
 const papan=()=>{const m=new Map(baris.map(b=>[b.k,b]));for(const p of S.p)if(p.y&&p.k&&(!m.has(p.k)||m.get(p.k).s<skor(p)))m.set(p.k,{k:p.k,n:p.n,s:skor(p)});
  const l=[...m.values()].sort((a,b)=>b.s-a.s||a.n.localeCompare(b.n));l.forEach((x,i)=>x.r=i&&l[i-1].s===x.s?l[i-1].r:i+1);const a=me()?.k,hw=['kucing','arnab','harimau'],t=l.slice(0,3),mt=x=>`${x.s} mata`;
- const nota=dbs==='ada'?'Skor dikemas kini secara langsung.':dbs==='tunggu'?'Menyambung ke pangkalan data.':dbs==='baca'?'Akaun ini boleh melihat skor sahaja. Skor baharu disimpan dalam peranti ini.':'Papan skor ini menunjukkan pemain pada peranti ini sahaja.';
+ const nota=dbs==='ada'?'Skor dikemas kini secara langsung.':dbs==='tunggu'?'Menyambung ke pangkalan data.':dbs==='baca'?'Akaun ini boleh melihat skor sahaja. Skor baharu disimpan dalam peranti ini.':window.SERVER?'Papan skor ini menunjukkan pemain pada peranti ini sahaja.':'Tiada sambungan pangkalan data. Skor baharu disimpan dalam peranti ini.';
  dlg(`<div id="pskor"><h2 style="text-align:center">Papan skor</h2><div class="pod" style="padding-top:28px">${[1,0,2].map(i=>t[i]?`<div class="t${i+1}"><svg viewBox="-4 -6 128 122" aria-hidden="true">${haiwan(hw[i],'senang')}</svg><b>${t[i].r}</b><span>${esc(t[i].n)}</span><small>${mt(t[i])}</small></div>`:'<div></div>').join('')}</div>${l.slice(3).filter((x,i)=>i<47||x.k===a).map(x=>`<div class="sk ${x.k===a?'aku':''}"><b>${x.r}</b><span>${esc(x.n)}</span>${mt(x)}</div>`).join('')}<p style="font-size:15px;text-align:center">${nota}</p><div class="acts"><button data-x>Tutup</button></div></div>`)};
 const kemasPapan=()=>{if($('pskor')&&!$('dlg').hidden){const y=$('dc').scrollTop;papan();$('dc').scrollTop=y}};
 $('papan').onclick=papan;
@@ -640,7 +641,7 @@ const NetDB=()=>{let kodB='',id='',beri,henti=[],b=null,p=[],hos=false;const sia
   mula(kata){tulis(()=>DB.doc('bilik/'+kodB).update({kata,st:'main',pus:(b?.pus||0)+1,t:Date.now()}))},
   maju(i,d,pus){diri={...diri,i,d,pus};const v=diri;tulis(()=>DB.doc('bilik/'+kodB+'/pemain/'+id).set(v))},
   keluar(){henti.forEach(f=>f());henti=[];beri=null;const k=kodB,x=id,h=hos;tulis(async()=>{await DB.doc('bilik/'+k+'/pemain/'+x).delete();if(h)await DB.doc('bilik/'+k).update({st:'tutup'})})}}};
-const NetWS=()=>{let ws,beri,tamat=false;const sambung=(laluan,pemain,cb)=>new Promise((ok,no)=>{beri=cb;let siap=false;ws=new WebSocket(window.SERVER.replace(/^http/,'ws')+laluan+'&n='+encodeURIComponent(pemain.n)+'&h='+pemain.h);const had=setTimeout(()=>{no(new Error('sambungan'));ws.close()},9000);
+const NetWS=()=>{let ws,beri,tamat=false;const sambung=(laluan,pemain,cb)=>new Promise((ok,no)=>{beri=cb;let siap=false;ws=new WebSocket(window.SERVER.replace(/^http/,'ws')+laluan);const had=setTimeout(()=>{no(new Error('sambungan'));ws.close()},9000);
   ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.ralat){clearTimeout(had);no(new Error(m.ralat));tamat=true;return ws.close()}if(!siap){siap=true;clearTimeout(had);ok(m.kod)}beri?.(m)};
   ws.onclose=ws.onerror=()=>{clearTimeout(had);if(!siap)no(new Error('sambungan'));else if(!tamat){tamat=true;beri?.({putus:true})}}});
  const h=o=>{if(ws?.readyState===1)ws.send(JSON.stringify(o))};
@@ -658,20 +659,21 @@ const lwmenu=(r='')=>{$('lwn').textContent='Lawan kawan';lwpapar(`<div class="lk
  $('lmasuk').onclick=()=>{const k=$('lkod').value;if(k.length!==5)return ralat('Kod mesti 5 angka.');lwsambung(n=>n.sertai(k,lwdiri(),lwterima))};
  $('lcipta').onclick=()=>{const b=+$('lkem').value;lwsambung(n=>n.cipta(b,lwdiri(),lwterima))}};
 const ralat=t=>{const e=$('lr');if(e){e.hidden=false;e.textContent=t}};
-const lwdiri=()=>({n:me().n.slice(0,20),h:Object.keys(HW)[R()*6|0]});
+const lwdiri=()=>({n:window.SERVER?'':me().n.slice(0,20),h:Object.keys(HW)[R()*6|0]});
 const lwsambung=async f=>{if(LW)return;if(!window.SERVER&&!DB)return ralat(dbs==='tunggu'?'Sedang menyambung. Cuba sekali lagi sebentar lagi.':'Lawan dalam talian memerlukan sambungan internet dan akaun yang mempunyai akses.');
  const net=window.SERVER?NetWS():NetDB();LW={net,kod:'',s:null,pus:0};const g=LW;ralat('Menyambung ke bilik.');try{g.kod=await f(net);if(LW!==g)return net.keluar();if(g.s)lwterima(g.s)}
  catch(e){if(LW===g)LW=null;try{net.keluar()}catch{}ralat({tiada:'Bilik tidak dijumpai. Semak kod itu.',penuh:'Bilik sudah penuh.',main:'Perlawanan sedang berjalan. Cuba sebentar lagi.'}[e.message]||(window.SERVER?'Tidak dapat menyambung. Semak internet, atau cuba rangkaian lain.':'Tidak dapat menyambung. Akaun ini mungkin tiada akses, atau internet terputus.'))}};
-const nama=p=>esc(String(p.n??'').slice(0,20))||'Pemain';
-const hwn=p=>Object.keys(HW)[Math.max(0,LW.s.p.findIndex(q=>q.id===p.id))%6]; // setiap pemain haiwan berlainan
+const NAMAH={kucing:'Kucing',arnab:'Arnab',gajah:'Gajah',harimau:'Harimau',tapir:'Tapir',monyet:'Monyet'};
+const nama=p=>window.SERVER?NAMAH[hwn(p)]+(p.id===LW.s.aku?' (saya)':''):esc(String(p.n??'').slice(0,20))||'Pemain';
+const hwn=p=>window.SERVER?(HW[p.h]?p.h:'kucing'):Object.keys(HW)[Math.max(0,LW.s.p.findIndex(q=>q.id===p.id))%6]; // setiap pemain haiwan berlainan
 const lwterima=s=>{if(!LW)return;if(s.putus){lwtutup();lwbuka();return ralat('Sambungan terputus.')}LW.s=s;if(!LW.kod)return;
  if(s.b.st==='tutup'){lwtutup();lwbuka();return ralat('Bilik telah ditutup oleh tuan bilik.')}
  if(s.b.st==='main'&&s.b.pus!==LW.pus){const kata=(s.b.kata||[]).filter(w=>DICT.includes(w)&&adaGambar(w)).slice(0,8);if(kata.length){$('dlg').hidden=true;return lwmula(kata,s.b.pus)}}
  if(s.b.st==='tunggu'||!LW.kata)lwlobi();else{lwtrek();if(LW.siap)lwhasil()}};
 const akuHos=()=>!!LW.s.p.find(p=>p.id===LW.s.aku)?.hos;
-const lwlobi=()=>{const s=LW.s;$('lwn').textContent='Bilik lawan';lwpapar(`<div class="lk"><p>Kod bilik</p><div class="kodb" aria-label="Kod bilik ${LW.kod}">${[...LW.kod].map(c=>`<b>${c}</b>`).join('')}</div><button class="b2" id="lsalin">Salin kod</button><p>Kemahiran ${KEMOK[s.b.kem]?.k??''}. Sesiapa yang ada kod ini boleh masuk.</p></div>
+const lwlobi=()=>{const s=LW.s;$('lwn').textContent='Bilik lawan';lwpapar(`<div class="lk"><p>Kod bilik</p><div class="kodb" aria-label="Kod bilik ${LW.kod}">${[...LW.kod].map(c=>`<b>${c}</b>`).join('')}</div><button class="b2" id="lsalin">Salin kod</button><p>Kemahiran ${KEMOK[s.b.kem]?.k??''}. Sesiapa yang ada kod ini boleh masuk.${window.SERVER?' Nama anda tidak dipaparkan. Kongsi kod dengan kawan yang anda kenal sahaja.':''}</p></div>
  <div class="lk"><h2>Pemain (${s.p.length} / ${MAKS})</h2><div class="pmn">${s.p.map(p=>`<div>${kepala(hwn(p),'senang')}<span>${nama(p)}</span></div>`).join('')}</div>${akuHos()?`<button id="lmula" ${s.p.length<2?'disabled':''}>${s.p.length<2?'Menunggu kawan masuk':'Mula lawan'}</button>`:'<p>Menunggu tuan bilik memulakan perlawanan.</p>'}</div>`);
- $('lsalin').onclick=async()=>{try{await navigator.clipboard.writeText(LW.kod);$('lsalin').textContent='Kod telah disalin'}catch{$('lsalin').textContent='Salin sendiri kod di atas'}};
+ $('lsalin').onclick=async()=>{try{if(window.Suara)window.Suara.salin(LW.kod);else await navigator.clipboard.writeText(LW.kod);$('lsalin').textContent='Kod telah disalin'}catch{$('lsalin').textContent='Salin sendiri kod di atas'}};
  if($('lmula'))$('lmula').onclick=lwpusingan};
 const lwpusingan=()=>LW.net.mula(shuf(KEMOK[LW.s.b.kem].w).slice(0,8));
 const lwmula=(kata,pus)=>{Object.assign(LW,{kata,pus,i:0,siap:false,rehat:true,mula:0,d:0});$('lwn').textContent='Kemahiran '+(KEMOK[LW.s.b.kem]?.k??'');
@@ -692,6 +694,8 @@ const lwhasil=baru=>{const k=lwkedudukan(),n=LW.kata.length,ku=k.findIndex(p=>p.
  if($('lagi'))$('lagi').onclick=lwpusingan;$('lkl').onclick=()=>{lwtutup();$('dlg').hidden=true;home()}};
 addEventListener('pagehide',()=>LW?.net.keluar());
 
+// Butang kembali Android. Pulangkan false apabila aplikasi patut ditutup
+window.kembali=()=>{const v=i=>!$(i).hidden;if(v('dlg')){const b=$('dc').querySelector('[data-x],#xhm,#mgh,#lkl');if(b)b.click();return true}for(const[p,b]of[['xg','xback'],['mg','mgb'],['lw','lwb']])if(v(p)){$(b).click();return true}if(v('home')){masuk();return true}return false};
 const hot=window.claude?.hot;hot?.snapshot?.(()=>({x:XO,m:$('masuk').hidden,t:$('nama').value}));
 const boot=d=>{if(d?.m&&me()){X();$('masuk').hidden=true;home();if(d.x)xstart()}else{masuk();if(d?.t)$('nama').value=d.t}sambungDB()};
 hot?.ready?hot.ready(boot):boot(hot?.data);

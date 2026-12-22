@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Suku Kata Ria</string>
+    <color name="latar">#7FD6FF</color>
+    <style name="Tema" parent="android:Theme.Material.Light.NoActionBar">
+        <item name="android:windowBackground">@color/latar</item>
+        <item name="android:colorPrimary">#3B2F7D</item>
+        <item name="android:statusBarColor">#3B2F7D</item>
+        <item name="android:navigationBarColor">#3B2F7D</item>
+    </style>
+</resources>
