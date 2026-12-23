@@ -6,3 +6,4 @@ android/**/build/
 *.jks
 *.keystore
 local.properties
+*.apk

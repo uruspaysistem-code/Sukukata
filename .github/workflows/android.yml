@@ -21,10 +21,8 @@ jobs:
         run: |
           mkdir -p "$RUNNER_TEMP/keluar"
           set -o pipefail
-          (cd android && gradle --no-daemon bundleRelease assembleRelease assembleDebug) 2>&1 | tee "$RUNNER_TEMP/keluar/bina.txt"
+          (cd android && gradle --no-daemon bundleRelease assembleDebug) 2>&1 | tee "$RUNNER_TEMP/keluar/bina.txt"
           cp android/app/build/outputs/bundle/release/*.aab "$RUNNER_TEMP/keluar/suku-kata-ria-belum-tandatangan.aab"
-          "$ANDROID_HOME"/build-tools/36.0.0/zipalign -f -P 16 4 android/app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/keluar/suku-kata-ria-belum-tandatangan.apk"
-          cp "$ANDROID_HOME"/build-tools/36.0.0/lib/apksigner.jar "$RUNNER_TEMP/keluar/"
           "$ANDROID_HOME"/build-tools/36.0.0/aapt2 dump badging android/app/build/outputs/apk/debug/app-debug.apk > "$RUNNER_TEMP/keluar/badging.txt" || true
       - name: Uji server lawan
         continue-on-error: true
