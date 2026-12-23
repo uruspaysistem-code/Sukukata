@@ -11,6 +11,8 @@ android {
     }
     // Permainan penuh dibungkus dalam aplikasi, jadi boleh dimain tanpa internet
     sourceSets { main { assets.srcDirs = ['../../public'] } }
+    // Fail laman web sahaja, tidak perlu dalam aplikasi
+    androidResources { ignoreAssetsPattern '!*.apk:!penguji.html:!.git:!.*' }
     buildTypes { release { minifyEnabled false } }
     compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
     dependenciesInfo { includeInApk false }
