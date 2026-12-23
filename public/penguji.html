@@ -1,13 +1,30 @@
 <!DOCTYPE html>
 <html lang="ms"><head><meta charset="utf-8"><title>Jadi penguji Suku Kata Ria</title>
 <meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><link rel="icon" href="/ikon.png">
-<style>body{margin:0;background:#fff6df;color:#2b2350;font:17px/1.6 system-ui,sans-serif}main{max-width:600px;margin:auto;padding:24px 18px 60px}img{width:104px;border-radius:24px;display:block;margin:22px 0 12px}h1{font-size:31px;line-height:1.15;margin:0 0 6px}h2{font-size:22px;margin:0 0 6px}section{background:#fff;border-radius:22px;padding:20px;margin:20px 0}p{margin:6px 0 12px}ol{padding-left:22px;margin:8px 0}li{margin:7px 0}a{color:#1c4fae}.b{display:block;text-align:center;background:#ffc93c;color:#2b2350;padding:16px;border-radius:18px;text-decoration:none;font-weight:700;font-size:19px;margin:14px 0}.k{color:#2b2350;font-weight:700}small{font-size:15px}</style></head>
+<style>body{margin:0;background:#fff6df;color:#2b2350;font:17px/1.6 system-ui,sans-serif}main{max-width:600px;margin:auto;padding:24px 18px 60px}img{width:104px;border-radius:24px;display:block;margin:22px 0 12px}h1{font-size:31px;line-height:1.15;margin:0 0 6px}h2{font-size:22px;margin:0 0 6px}section{background:#fff;border-radius:22px;padding:20px;margin:20px 0}p{margin:6px 0 12px}ol{padding-left:22px;margin:8px 0}li{margin:7px 0}a{color:#1c4fae}.b{display:block;text-align:center;background:#ffc93c;color:#2b2350;padding:16px;border-radius:18px;text-decoration:none;font-weight:700;font-size:19px;margin:14px 0}input{box-sizing:border-box;width:100%;font:inherit;font-size:19px;padding:14px;border:2px solid #cfc4ea;border-radius:16px;margin:4px 0}button.b{width:100%;border:0;font-family:inherit;cursor:pointer}.g{background:#e6dff7}.n{font-weight:700;color:#5b4f86;font-size:15px;margin:0}.m{background:#fff0c4;border-radius:14px;padding:12px;margin:12px 0}.t{background:none;border:0;color:#1c4fae;font:inherit;text-decoration:underline;padding:10px 0;cursor:pointer}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid #1c4fae;outline-offset:2px}.k{color:#2b2350;font-weight:700}small{font-size:15px}</style></head>
 <body><main><a class="k" href="/">Kembali ke permainan</a>
 <img src="/ikon.png" alt=""><h1>Jadi penguji Suku Kata Ria</h1><p>Untuk guru dan penjaga. Percuma, tiada iklan dan tiada akaun.</p>
-<section><h2>Daftar sebagai penguji</h2><p>Aplikasi hanya dimuat turun melalui Google Play. Hantar e-mel Google yang digunakan dalam telefon Android anda untuk mendaftar.</p>
-<a class="b" href="mailto:hello@ktlabs.my?subject=Daftar%20penguji%20Suku%20Kata%20Ria&body=Saya%20mahu%20menjadi%20penguji.%0A%0ANama%3A%20%0AE-mel%20Google%20dalam%20telefon%3A%20">Daftar melalui e-mel</a>
-<ol><li>Hantar e-mel pendaftaran.</li><li>Tunggu link jemputan Google Play daripada kami.</li><li>Terima jemputan, kemudian pasang dari Play Store.</li></ol>
-<p><small>Untuk orang dewasa sahaja. E-mel anda digunakan untuk ujian aplikasi ini sahaja.</small></p></section>
+<section id="kad" aria-live="polite"></section>
 <section><h2>Main sekarang dalam pelayar</h2><p>Untuk semua telefon, tablet dan komputer. Tidak perlu dipasang.</p><a class="b" href="/">Main sekarang</a></section>
 <p><a href="/privasi">Dasar privasi</a> · <a href="mailto:hello@ktlabs.my">hello@ktlabs.my</a></p>
-</main></body></html>
+</main>
+<script>
+(()=>{
+const SEMAK='https://script.google.com/macros/s/AKfycby2LQ1jebamRrW-RvaRngbWFOkYQxNxNQi8Wch0Y8xxzYZOOvJDM3uTs70Pw6CuMvZW/exec',GROUP='https://groups.google.com/g/perisaikids-testers',PLAY='https://play.google.com/apps/testing/my.ktlabs.sukukataria',kad=document.getElementById('kad');
+let i=0,e='',msg='',sibuk=false,akhir=-1;try{e=localStorage.getItem('penguji_emel')||''}catch{}
+const esc=s=>s.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';'),M=()=>msg?`<p class="m">${esc(msg)}</p>`:'',B=(t,c='')=>`<button class="b ${c}" data-s ${sibuk?'disabled':''}>${sibuk?'Menyemak...':t}</button>`;
+const L=[
+()=>`<h2>Tulis e-mel Google anda</h2><p>Gunakan e-mel yang sama dengan Play Store dalam telefon Android anda.</p><form><input id="em" type="email" inputmode="email" autocomplete="email" aria-label="E-mel Google" placeholder="contoh@gmail.com" value="${esc(e)}" required>${M()}${B('Teruskan')}</form><p><small>Tidak pasti? Buka Play Store dan tekan gambar bulat di atas kanan. E-mel dipaparkan di situ. Untuk orang dewasa sahaja.</small></p>`,
+()=>`<h2>Sertai kumpulan penguji</h2><ol><li>Tekan butang di bawah.</li><li>Pilih akaun <b>${esc(e)}</b>.</li><li>Tekan <b>Join group</b>.</li><li>Kembali ke halaman ini dan semak.</li></ol><a class="b" href="${GROUP}" target="_blank" rel="noopener">Buka kumpulan penguji</a><p><small>Kumpulan ini bernama perisaikids-testers. Ia kumpulan penguji untuk semua aplikasi KTLABS.</small></p>${M()}${B('Sudah sertai, semak','g')}<button class="t" data-k>Tukar e-mel</button>`,
+()=>`<h2>Muat turun di Google Play</h2><p>${msg?esc(msg):'Anda sudah berdaftar sebagai penguji.'}</p><ol><li>Tekan butang di bawah.</li><li>Tekan <b>Become a tester</b>.</li><li>Tekan <b>Download it on Google Play</b>, kemudian <b>Pasang</b>.</li></ol><a class="b" href="${PLAY}" target="_blank" rel="noopener">Buka Google Play</a><p><small>Jika keluar "App not available", Google mungkin masih menyemak aplikasi atau pendaftaran anda. Cuba semula kemudian. Kekalkan aplikasi sekurang-kurangnya 14 hari untuk membantu ujian.</small></p><button class="t" data-k>Tukar e-mel</button>`];
+const papar=()=>{kad.innerHTML=`<p class="n">Langkah ${i+1} daripada 3</p>`+L[i]();if(i!==akhir&&akhir>=0)kad.scrollIntoView();akhir=i};
+const semak=async()=>{if(sibuk)return;const n=document.getElementById('em');if(n)e=n.value.trim().toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){i=0;msg='Sila tulis e-mel yang betul.';return papar()}
+try{localStorage.setItem('penguji_emel',e)}catch{}const lagi=i===1;sibuk=true;msg='';papar();
+try{const c=new AbortController(),t=setTimeout(()=>c.abort(),15000),d=await(await fetch(SEMAK+'?email='+encodeURIComponent(e),{signal:c.signal})).json();clearTimeout(t);
+if(!d.ok&&/invalid email/i.test(d.error||'')){i=0;msg='E-mel ini bukan akaun Google. Gunakan e-mel dalam Play Store anda.'}else if(!d.ok)throw 0;else if(d.member){i=2}else{i=1;msg=lagi?'Belum dijumpai. Pastikan anda tekan "Join group" dengan akaun '+e+', tunggu 1 minit dan semak semula.':''}}
+catch{if(lagi){i=2;msg='Semakan tidak dapat dibuat sekarang. Jika anda sudah sertai kumpulan, teruskan.'}else{i=1}}
+sibuk=false;papar()};
+kad.addEventListener('submit',x=>{x.preventDefault();semak()});
+kad.addEventListener('click',x=>{const b=x.target.closest('button');if(!b)return;if(b.hasAttribute('data-k')){i=0;msg='';papar()}else if(b.hasAttribute('data-s')&&i===1)semak()});
+papar()})()
+</script></body></html>
