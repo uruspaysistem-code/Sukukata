@@ -1,0 +1,2 @@
+LULUS [{"id":"71bf11c6","h":"kucing","i":0,"d":0,"pus":0,"hos":true,"t":1798103305743},{"id":"f3346504","h":"arnab","i":2,"d":4000,"pus":1,"hos":false,"t":1798103305908}]
+LULUS bilik ditutup
